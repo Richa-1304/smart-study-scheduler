@@ -1,0 +1,45 @@
+name: Backend & Frontend CI
+
+on:
+  push:
+    branches: [ main, develop ] # Run on pushes to main and develop
+  pull_request:
+    branches: [ main ] # Run on pull requests targeting main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Backend Dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      # Add this step once you have tests
+      # - name: Run Backend Tests
+      #   run: |
+      #     cd backend
+      #     pytest
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm run build
